@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>沖繩快樂五日遊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single narrow column, a sea-colored hero with live countdown, then sections as stacked panels; day plan as a vertical route line */
+:root{
+  --bg:#f3f7f7; --panel:#ffffff; --fg:#14282d; --muted:#5b7177; --line:#d5e3e4;
+  --sea:#0b7a86; --sea-deep:#06505a; --coral:#e2603f; --sand:#fbf1dc; --warn-bg:#fff2de; --warn-fg:#8a4b00;
+  --hero-fg:#ffffff; --chip:#e3f4f5; --btn:#2a6fb0; --shadow:rgba(20,60,80,.10);
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-num:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1719; --panel:#13222545; --panel:#142427; --fg:#e4eff0; --muted:#93abb0; --line:#24393d;
+  --sea:#4cc3cf; --sea-deep:#0a4048; --coral:#ff8a6b; --sand:#2a2618; --warn-bg:#3a2a12; --warn-fg:#ffc978; --chip:#183a3f; --btn:#2f7cc4; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1719; --panel:#142427; --fg:#e4eff0; --muted:#93abb0; --line:#24393d;
+  --sea:#4cc3cf; --sea-deep:#0a4048; --coral:#ff8a6b; --sand:#2a2618; --warn-bg:#3a2a12; --warn-fg:#ffc978; --chip:#183a3f; --btn:#2f7cc4; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+a{color:var(--sea)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:linear-gradient(180deg,rgba(4,40,48,.15) 0%,rgba(4,40,48,.35) 40%,rgba(4,40,48,.82) 100%),url(img/hero.jpg) center 40%/cover no-repeat,#06505a;color:var(--hero-fg);padding-top:5.5rem;padding-bottom:2rem;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero .eyebrow{font-size:12px;letter-spacing:.18em;opacity:.85}
+.hero h1{font-size:clamp(28px,7vw,40px);font-weight:900;margin:.2rem 0 .3rem;text-wrap:balance;line-height:1.25}
+.hero .sub{opacity:.9}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1.2rem;max-width:420px}
+.count div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;padding:.6rem 0;text-align:center}
+.count b{display:block;font-family:var(--f-num);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.count span{font-size:12px;opacity:.85}
+.cdnote{font-size:13px;opacity:.85;margin-top:.6rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--fg);font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav a:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+main{display:grid;gap:28px;padding-block:24px 48px}
+section{scroll-margin-top:64px;min-width:0}
+h2{font-size:20px;font-weight:900;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+h2 .hi{font-size:22px;line-height:1;align-self:center}
+h2 small{font-family:var(--f-num);font-size:13px;color:var(--coral);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:14px}
+.flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-block:10px}
+.flight + .flight{border-top:1px dashed var(--line)}
+.flight .t{font-family:var(--f-num);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.flight .c{font-size:13px;color:var(--muted)}
+.flight .r{text-align:right}
+.flight .mid{text-align:center;font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--sea);border:1px solid var(--sea);border-radius:6px;padding:0 6px;margin-bottom:4px}
+.meta{font-size:13px;color:var(--muted);margin-top:8px}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wx div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;min-width:0}
+.wx .d{font-weight:700;font-size:13px}
+.wx .i{font-size:22px;line-height:1.6}
+.wx .tmp{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:14px}
+.wx .tmp b{color:var(--coral)}
+.wx .p{font-size:12px;color:var(--muted)}
+.wx .w{font-size:11px;color:var(--muted);line-height:1.3}
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .n{font-weight:700;min-width:0}
+.item .a{font-size:12px;color:var(--muted);word-break:break-word}
+.item > div{min-width:0}
+.map{flex:none;font-size:12px;font-weight:700;text-decoration:none;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.map.pic{color:var(--coral);border-color:var(--coral)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px var(--shadow)}
+.ph{position:relative;aspect-ratio:16/10;max-width:100%;display:grid;place-items:center;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(170deg,rgba(255,255,255,.08) 0 2px,transparent 2px 14px)}
+.ph .emo{font-size:56px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18));position:relative;z-index:1}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ph .loc{position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 10px}
+.g-minato{background:linear-gradient(135deg,#ffb38a,#f2d6a2 60%,#9fd8d2)}
+.g-yomi{background:linear-gradient(135deg,#1aa7b5,#5fd0c4 55%,#cfeee6)}
+.g-shuri{background:linear-gradient(135deg,#c2412d,#e98a3c 60%,#f3c76a)}
+.g-naha{background:linear-gradient(135deg,#1f5f99,#3f93c9 55%,#9dd3e8)}
+.g-tsubo{background:linear-gradient(135deg,#9a5333,#cf8a5c 60%,#ead2b4)}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.cb h3{margin:0;font-size:18px;font-weight:900;line-height:1.35;text-wrap:balance}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;color:var(--sea);background:var(--chip);border-radius:8px;padding:2px 10px}
+.cb p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.cbtn{display:flex;gap:8px;margin-top:4px}
+.btn{text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:var(--btn);border-radius:999px;padding:8px 16px}
+.btn.ghost{background:transparent;color:var(--coral);border:1.5px solid var(--coral);padding:6.5px 14px}
+.addr{font-size:11px;color:var(--muted);line-height:1.4;word-break:break-word}
+.hint{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+.area{font-size:12px;font-weight:700;color:var(--coral);letter-spacing:.08em;margin-top:10px}
+.stay{display:grid;gap:10px}
+.stay .when{font-family:var(--f-num);font-weight:700;color:var(--coral)}
+.days{display:grid;gap:14px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.day h3{margin:0 0 8px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.day h3 .no{font-family:var(--f-num);color:var(--hero-fg);background:var(--sea);border-radius:6px;padding:0 8px;font-size:14px}
+.day h3 .dt{font-size:13px;color:var(--muted);font-weight:500}
+.route{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+.route::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.route li{position:relative;padding:3px 0}
+.route li::before{content:"";position:absolute;left:-17px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--sea)}
+.route li.hl::before{background:var(--coral);border-color:var(--coral)}
+.sleep{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:900;border-bottom:0;font-size:16px}
+tr.total td.num{color:var(--coral)}
+.tx{display:grid;gap:12px}
+.tx dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:14px}
+.tx dt{color:var(--muted)}
+.tx dd{margin:0;min-width:0;word-break:break-word}
+.tx h3{margin:0;font-size:16px}
+.price{font-family:var(--f-num);font-weight:700;color:var(--coral)}
+.phone{font-family:var(--f-num);font-variant-numeric:tabular-nums;user-select:all}
+footer{font-size:12px;color:var(--muted);padding-bottom:32px}
+@media (max-width:420px){.wx{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.wx .i{font-size:18px}.flight .t{font-size:22px}}
+/* motion */
+.hero{position:relative;overflow:hidden;padding-bottom:3.6rem}
+.hero .wrap{position:relative;z-index:2}
+.plane{position:absolute;top:22px;left:0;z-index:1;font-size:26px;animation:fly 14s linear infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.trail{position:absolute;top:36px;left:0;height:2px;width:120px;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7));animation:fly 14s linear infinite;transform-origin:right}
+@keyframes fly{0%{transform:translateX(-160px)}100%{transform:translateX(calc(100vw + 40px))}}
+.hibi{display:inline-block;margin-left:6px;transform-origin:50% 90%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:46px;z-index:1;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.waves .w1{fill:var(--bg);opacity:.45;animation:drift 9s linear infinite}
+.waves .w2{fill:var(--bg);animation:drift 14s linear infinite reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.count b.tick{animation:tick .45s ease-out}
+@keyframes tick{0%{transform:translateY(-4px);opacity:.5}100%{transform:none;opacity:1}}
+h2 .hi{display:inline-block;animation:bob 3.6s ease-in-out infinite}
+section:nth-child(odd) h2 .hi{animation-delay:-1.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 12px 26px var(--shadow)}
+.card .ph img{transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.day{transition:transform .25s ease}
+.day:hover{transform:translateX(3px)}
+.route li.hl::before{animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--coral)}70%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.plane,.trail{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="trail" aria-hidden="true"></div><div class="plane" aria-hidden="true">✈️</div>
+  <div class="wrap">
+    <div class="eyebrow">OKINAWA · 2026.12.02 – 12.06 · 6人自駕</div>
+    <h1>沖繩一波，快樂很多<span class="hibi" aria-hidden="true">🌺</span></h1>
+    <div class="sub">五天四夜｜讀谷村 2 晚 + 那霸 2 晚</div>
+    <div class="count" id="count" aria-live="polite">
+      <div><b id="cd-d">–</b><span>天</span></div>
+      <div><b id="cd-h">–</b><span>時</span></div>
+      <div><b id="cd-m">–</b><span>分</span></div>
+      <div><b id="cd-s">–</b><span>秒</span></div>
+    </div>
+    <div class="cdnote" id="cdnote">⏳ 倒數至 12/2（三）10:15 桃園起飛</div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 22 Q75 4 150 22 T300 22 T450 22 T600 22 T750 22 T900 22 T1050 22 T1200 22 V46 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 30 Q100 14 200 30 T400 30 T600 30 T800 30 T1000 30 T1200 30 V46 H0Z"/></svg>
+  </div>
+</header>
+
+<nav aria-label="章節"><div class="wrap">
+  <a href="#flight">✈️ 航班</a><a href="#weather">🌤️ 天氣</a><a href="#spots">📍 景點</a><a href="#food">🍜 美食</a><a href="#shops">🛍️ 小店</a><a href="#stay">🏨 住宿</a><a href="#days">🗓️ 每日行程</a><a href="#cost">💰 費用</a><a href="#transfer">🚐 機場接送</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="flight">
+  <h2><span class="hi" aria-hidden="true">✈️</span>航班資訊 <small>FLIGHT</small></h2>
+  <div class="panel">
+    <div class="flight">
+      <div><span class="tag">去程 12/2（三）NU302</span><div class="t">10:15</div><div class="c">TPE 桃園國際機場 T2</div></div>
+      <div class="mid">✈<br>2h30m</div>
+      <div class="r"><div class="t">12:45</div><div class="c">OKA 那霸機場</div></div>
+    </div>
+    <div class="flight">
+      <div><span class="tag">回程 12/6（日）NU307</span><div class="t">17:55</div><div class="c">OKA 那霸機場</div></div>
+      <div class="mid">✈<br>1h45m</div>
+      <div class="r"><div class="t">18:40</div><div class="c">TPE 桃園國際機場 T2</div></div>
+    </div>
+    <div class="meta">日本跨洋航空｜去程 NU302、回程 NU307｜經濟艙｜每人托運 2 件（各 23kg）、手提 1 件 + 個人物品 1 件（合計 10kg）。時間皆為當地時間，沖繩比台灣快 1 小時。</div>
+  </div>
+</section>
+
+<section id="weather">
+  <h2><span class="hi" aria-hidden="true">🌤️</span>沖繩五日天氣 <small>FORECAST</small></h2>
+  <div class="wx" id="wx"></div>
+  <div class="meta">那霸機場兩週預報，Weathernews 11/29 發布，越接近出發越準，行前請再看一次 <a href="https://weathernews.jp/onebox/tenki/spot/41000132/week.html" target="_blank" rel="noopener">最新預報</a>。白天短袖即可，早晚與冷氣房帶件薄外套，海邊風大。</div>
+</section>
+
+<section id="spots">
+  <h2><span class="hi" aria-hidden="true">📍</span>必訪景點 <small>SPOTS</small></h2>
+  <p class="hint">左右滑動看更多</p>
+  <div class="rail" id="spots-list"></div>
+</section>
+
+<section id="food">
+  <h2><span class="hi" aria-hidden="true">🍜</span>美食推薦 <small>EAT</small></h2>
+  <p class="hint">左右滑動看更多</p>
+  <div class="rail" id="food-list"></div>
+</section>
+
+<section id="shops">
+  <h2><span class="hi" aria-hidden="true">🛍️</span>一些小店 <small>SHOP</small></h2>
+  <p class="hint">左右滑動看更多</p>
+  <div class="rail" id="shops-list"></div>
+</section>
+
+<section id="stay">
+  <h2><span class="hi" aria-hidden="true">🏨</span>住宿 <small>STAY</small></h2>
+  <p class="hint">左右滑動看更多</p>
+  <div class="rail" id="stay-list"></div>
+</section>
+
+<section id="days">
+  <h2><span class="hi" aria-hidden="true">🗓️</span>每日行程 <small>ITINERARY</small></h2>
+  <div class="days" id="day-list"></div>
+</section>
+
+<section id="cost">
+  <h2><span class="hi" aria-hidden="true">💰</span>一些費用 <small>COST</small></h2>
+  <div class="panel" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>項目</th><th class="num">總額</th><th class="num">每人</th></tr></thead>
+      <tbody>
+        <tr><td>機票</td><td class="num">–</td><td class="num">10,501</td></tr>
+        <tr><td>住宿 12/2–12/4 初心 Okinawa Stay</td><td class="num">13,960</td><td class="num">2,327</td></tr>
+        <tr><td>住宿 12/4–12/6 Minn 那覇美栄橋</td><td class="num">15,000</td><td class="num">2,500</td></tr>
+        <tr><td>租車（¥110,000）</td><td class="num">22,751</td><td class="num">3,792</td></tr>
+        <tr class="total"><td>每人合計</td><td></td><td class="num">19,120</td></tr>
+      </tbody>
+    </table>
+    <div class="meta">單位新台幣。另有機場接送：去程 1,500 元（6 人）、回程兩台各 1,500 元與 1,600 元（各 3 人），依各車人數分攤。油錢、停車、餐費與購物另計。</div>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2><span class="hi" aria-hidden="true">🚐</span>機場接送 <small>TRANSFER</small></h2>
+  <div class="tx">
+    <div class="panel">
+      <h3>去程送機｜12/2（三） 07:00 出發 <span class="price">1,500</span></h3>
+      <dl>
+        <dt>航班</dt><dd>NU302・第二航廈</dd>
+        <dt>上車</dt><dd>竹北市新泰路</dd>
+        <dt>中途</dt><dd>竹北市光明九路</dd>
+        <dt>下車</dt><dd>桃園機場</dd>
+        <dt>人數</dt><dd>6 人・7 件行李・7–9 人座</dd>
+      </dl>
+    </div>
+    <div class="panel">
+      <h3>回程接機 A｜12/6（日） 18:40 抵達 <span class="price">1,500</span></h3>
+      <dl>
+        <dt>航班</dt><dd>NU307・第二航廈</dd>
+        <dt>上車</dt><dd>桃園機場 T2</dd>
+        <dt>中途</dt><dd>無</dd>
+        <dt>下車</dt><dd>竹北市光明九路</dd>
+        <dt>人數</dt><dd>3 人・6 件行李・7–9 人座</dd>
+      </dl>
+    </div>
+    <div class="panel">
+      <h3>回程接機 B｜12/6（日） 18:40 抵達 <span class="price">1,600</span></h3>
+      <dl>
+        <dt>航班</dt><dd>NU307・第二航廈</dd>
+        <dt>上車</dt><dd>桃園機場 T2</dd>
+        <dt>中途</dt><dd>竹北市新泰路</dd>
+        <dt>下車</dt><dd>竹北市環北路三段</dd>
+        <dt>人數</dt><dd>3 人・5 件行李・7–9 人座</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>祝大家玩得快樂 🌺 按「照片」看店家與景點圖片，按「地圖」直接開 Google Maps 導航。</footer>
+</main>
+
+<script>
+(function(){
+  var target = Date.UTC(2026,11,2,2,15,0); // 12/2 10:15 台北 (UTC+8)
+  function pad(n){return String(n).padStart(2,"0")}
+  function tick(){
+    var diff = target - Date.now();
+    var ids=["cd-d","cd-h","cd-m","cd-s"];
+    if(diff<=0){
+      ids.forEach(function(i){document.getElementById(i).textContent="0"});
+      document.getElementById("cdnote").textContent = Date.now() < Date.UTC(2026,11,6,10,40) ? "已出發，沖繩玩起來！" : "旅程結束，下次再一波！";
+      return;
+    }
+    var s=Math.floor(diff/1000);
+    document.getElementById("cd-d").textContent=Math.floor(s/86400);
+    document.getElementById("cd-h").textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById("cd-m").textContent=pad(Math.floor(s%3600/60));
+    var sec=document.getElementById("cd-s");sec.textContent=pad(s%60);sec.classList.remove("tick");void sec.offsetWidth;sec.classList.add("tick");
+  }
+  tick(); setInterval(tick,1000);
+
+  function maps(name,addr){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+addr)}
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function pics(name,addr){var city=/Urasoe/.test(addr)?"浦添":/Yomitan/.test(addr)?"讀谷":"那霸";return "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(name+" "+city)}
+  var AREA={"港川":"g-minato","讀谷":"g-yomi","首里":"g-shuri","那霸":"g-naha","壺屋":"g-tsubo"};
+  function card(c){ // c = {n,a,area,tag,d,e}
+    return '<article class="card"><div class="ph '+(AREA[c.area]||"g-naha")+'"><span class="emo" aria-hidden="true">'+c.e+'</span>'+(IMG[c.n]?'<img src="img/'+IMG[c.n]+'.jpg" alt="'+esc(c.n)+'" loading="lazy" width="900" height="563">':'')+'<span class="loc">'+c.area+'</span></div>'+
+      '<div class="cb"><h3>'+esc(c.n)+'</h3><div class="chips"><span class="chip">'+esc(c.tag)+'</span></div><p>'+esc(c.d)+'</p>'+
+      '<div class="cbtn"><a class="btn" href="'+maps(c.n,c.a)+'" target="_blank" rel="noopener">📍 地圖</a><a class="btn ghost" href="'+pics(c.n,c.a)+'" target="_blank" rel="noopener">照片</a></div>'+
+      '<div class="addr">'+esc(c.a)+'</div></div></article>';
+  }
+  var IMG={"港川外人住宅":"minatogawa","殘波岬燈塔":"zanpa","首里城":"shurijo","西來院達摩寺":"sairaiin","土鍋飯 ぽかぽか minatogawa":"pokapoka","Houki Boshi 可麗露 港川本店":"houkiboshi","余白と、甘さ。港川本店":"yohaku","首里沖繩麵":"shurisoba","Chaya Shuri Tofu":"shuritofu","Kushiyaki Cana":"cana","琉家拉麵 國際通本店":"ryuka","琉球牛奶麻糬":"mochi","Nogami Hanare":"nogami","Food Hall":"foodhall","JA Yomitan Farmers Market Yunta Ichiba 農村市集":"yunta","guma guwa":"gumaguwa","世豊商店":"seho","Chura Sanpin OKINAWAMART":"churasanpin","沖繩媳婦":"yome","初心 Okinawa Stay":"shoshin","Minn 那覇美栄橋":"minn"};
+  function rail(id,list){document.getElementById(id).innerHTML=list.map(card).join("")}
+  function C(n,a,area,tag,d,e){return {n:n,a:a,area:area,tag:tag,d:d,e:e}}
+
+  rail("spots-list",[
+    C("港川外人住宅","2 Chome-18-3 Minatogawa, Urasoe, Okinawa 901-2134","港川","必訪・散策","美軍時代留下的白色平房聚落，現在是咖啡店、甜點與雜貨小店。","🏠"),
+    C("殘波岬燈塔","岬原 1933, 675 Uza, Yomitan, Nakagami District, Okinawa 904-0328","讀谷","必訪・海景","白色燈塔立在斷崖海岸邊，離初心民宿很近，看海吹風。","🗼"),
+    C("首里城","1 Chome-2 Shurikinjocho, Naha, Okinawa 903-0815","首里","必訪・世界遺產","琉球王國的王城，正殿重建中，可以看修復工程。","🏯"),
+    C("西來院達摩寺","1 Chome-5-1 Shuriakatacho, Naha, Okinawa 903-0813","首里","必訪・寺院","首里城附近的安靜禪寺，以達摩信仰聞名。","🙏")
+  ]);
+  rail("food-list",[
+    C("土鍋飯 ぽかぽか minatogawa","〒901-2134 Okinawa, Urasoe, Minatogawa, 2 Chome−10−8 58号室","港川","午餐・Day 2","現煮土鍋飯定食，Day 2 中午十二點。","🍚"),
+    C("Houki Boshi 可麗露 港川本店","2 Chome-16-2 Minatogawa, Urasoe, Okinawa 901-2134","港川","甜點","港川外人住宅裡的人氣可麗露小店。","🍮"),
+    C("余白と、甘さ。港川本店","〒901-2134 Okinawa, Urasoe, Minatogawa, 2 Chome−19−2 ステイツサイドタウン 5号室","港川","甜點","外人住宅裡的甜點店，逛完順路吃。","🍰"),
+    C("首里沖繩麵","1 Chome-7 Shuriakatacho, Naha, Okinawa 903-0813","首里","午餐・Day 3","逛完首里城和達摩寺，吃一碗沖繩麵。","🍜"),
+    C("Chaya Shuri Tofu","1 Chome-11-5 Shuritorihoricho, Naha, Okinawa 903-0805","首里","豆腐料理","首里的茶屋，點心配飲料，逛累了坐下來休息。","🍲"),
+    C("Kushiyaki Cana","〒900-0021 Okinawa, Naha, Izumizaki, 1 Chome−9−23 レジデンシア泉崎 2階","那霸","居酒屋・Day 3","串燒居酒屋，Day 3 晚上八點已預訂。","🍢"),
+    C("琉家拉麵 國際通本店","1 Chome-6-8 Matsuo, Naha, Okinawa 900-0014","那霸","晚餐・Day 4","國際通上的拉麵店，Day 4 晚上拉麵。","🍜"),
+    C("琉球牛奶麻糬","2 Chome-10-1 Matsuo, Naha, Okinawa 900-0014","那霸","點心","國際通一帶的牛奶麻糬，邊逛邊吃。","🍡"),
+    C("Nogami Hanare","4 Chome-19-1 Omoromachi, Naha, Okinawa 900-0006","那霸","生吐司・伴手禮","乃が美的生吐司店，在新都心おもろまち，離 San-A Naha Main Place 不遠。","🍞")
+  ]);
+  rail("shops-list",[
+    C("Food Hall","343 Owan, Yomitan, Nakagami District, Okinawa 904-0317","讀谷","採買・Day 1","Day 1 進民宿前的雜貨採買點。","🛒"),
+    C("JA Yomitan Farmers Market Yunta Ichiba 農村市集","2346-11 Kina, Yomitan, Nakagami District, Okinawa 904-0302","讀谷","採買・Day 1","農會直賣所，在地蔬果和加工品，開趴食材可以在這買。","🥭"),
+    C("guma guwa","1 Chome-16-21 Tsuboya, Naha, Okinawa 902-0065","壺屋","選物","壺屋通上的陶器與生活雜貨選物店。","🏺"),
+    C("世豊商店","1 Chome-7-15 Tsuboya, Naha, Okinawa 902-0065","壺屋","小店","壺屋通商店街裡的小店，Day 4 順路逛。","🧺"),
+    C("Chura Sanpin OKINAWAMART","3 Chome-1-13 Makishi, Naha, Okinawa 900-0013","那霸","伴手禮","國際通一帶的伴手禮店。","🎁"),
+    C("沖繩媳婦","〒900-0002 Okinawa, Naha, Akebono, 1 Chome−4−8 コーポあけぼの","那霸","伴手禮","伴手禮採買。","🛍️")
+  ]);
+  rail("stay-list",[
+    C("初心 Okinawa Stay","286-4 Uza, Yomitan, Nakagami District, Okinawa 904-0328","讀谷","12/2 – 12/4・2 晚","讀谷村民宿，離殘波岬很近，Day 1 晚上開趴。","🏡"),
+    C("Minn 那覇美栄橋","2 Chome-2-14 Maejima, Naha, Okinawa 900-0016","那霸","12/4 – 12/6・2 晚","那霸市區公寓式住宿，走路可到國際通。","🏢")
+  ]);
+
+  var days=[
+    ["Day 1","12/2（三）",["抵達那霸機場","前往租車公司","直奔讀谷村 Food Hall 雜貨店 or 農村市集 or Aeon 大型購物中心採買","check in 初心民宿","晚餐民宿開趴"],"住 初心 Okinawa Stay（讀谷）"],
+    ["Day 2","12/3（四）",["民宿早餐","前往殘波岬","港川外人住宅","中午十二點土鍋飯","Parco City","晚上百貨或回民宿吃"],"住 初心 Okinawa Stay（讀谷）"],
+    ["Day 3","12/4（五）",["首里城","達摩寺","午餐首里沖繩麵","DFS / San-A Naha Main Place","Minn 那覇美栄橋 check in","晚上預訂 8 點居酒屋"],"住 Minn 那覇美栄橋"],
+    ["Day 4","12/5（六）",["壺屋通商店街","國際通","晚上拉麵"],"住 Minn 那覇美栄橋"],
+    ["Day 5","12/6（日）",["買沒買完的","下午三點半還車","那霸機場（17:55 起飛）"],"回家 🏠"]
+  ];
+  var hl=/午|晚|早餐|土鍋飯|拉麵|居酒屋|開趴/;
+  document.getElementById("day-list").innerHTML = days.map(function(d){
+    return '<div class="day"><h3><span class="no">'+d[0]+'</span>'+d[1]+'</h3><ol class="route">'+
+      d[2].map(function(s){return '<li'+(hl.test(s)?' class="hl"':'')+'>'+esc(s)+'</li>'}).join("")+
+      '</ol><div class="sleep">'+d[3]+'</div></div>';
+  }).join("");
+
+  var wx=[["12/2","三","⛅","くもり時々晴れ","多雲時晴",27,21,30],["12/3","四","☁️","くもり","多雲",27,22,40],
+          ["12/4","五","⛅","","多雲時晴",27,22,30],["12/5","六","🌤","","晴時多雲",28,23,20],["12/6","日","🌤","","晴時多雲",29,22,20]];
+  document.getElementById("wx").innerHTML = wx.map(function(w){
+    return '<div><div class="d">'+w[0]+'<br><span class="p">('+w[1]+')</span></div><div class="i" aria-hidden="true">'+w[2]+'</div><div class="w">'+w[4]+'</div><div class="tmp"><b>'+w[5]+'°</b> / '+w[6]+'°</div><div class="p">☔ '+w[7]+'%</div></div>';
+  }).join("");
+})();
+</script>
+
+</body>
+</html>

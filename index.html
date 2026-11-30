@@ -201,7 +201,7 @@ html{scroll-behavior:smooth}
 <section id="weather">
   <h2><span class="hi" aria-hidden="true">🌤️</span>沖繩五日天氣 <small>FORECAST</small></h2>
   <div class="wx" id="wx"></div>
-  <div class="meta">那霸機場兩週預報，Weathernews 11/29 發布，越接近出發越準，行前請再看一次 <a href="https://weathernews.jp/onebox/tenki/spot/41000132/week.html" target="_blank" rel="noopener">最新預報</a>。白天短袖即可，早晚與冷氣房帶件薄外套，海邊風大。</div>
+  <div class="meta">那霸機場兩週預報，Weathernews 12/1 發布，越接近出發越準，行前請再看一次 <a href="https://weathernews.jp/onebox/tenki/spot/41000132/week.html" target="_blank" rel="noopener">最新預報</a>。白天短袖即可，早晚與冷氣房帶件薄外套，海邊風大。</div>
 </section>
 
 <section id="spots">
@@ -367,8 +367,8 @@ html{scroll-behavior:smooth}
       '</ol><div class="sleep">'+d[3]+'</div></div>';
   }).join("");
 
-  var wx=[["12/2","三","⛅","くもり時々晴れ","多雲時晴",27,21,30],["12/3","四","☁️","くもり","多雲",27,22,40],
-          ["12/4","五","⛅","","多雲時晴",27,22,30],["12/5","六","🌤","","晴時多雲",28,23,20],["12/6","日","🌤","","晴時多雲",29,22,20]];
+  var wx=[["12/2","三","⛅","","多雲時晴",27,21,30],["12/3","四","⛅","","多雲時晴",27,22,30],
+          ["12/4","五","🌤","","晴時多雲",27,22,20],["12/5","六","🌤","","晴時多雲",27,23,20],["12/6","日","🌤","","晴時多雲",28,23,20]];
   document.getElementById("wx").innerHTML = wx.map(function(w){
     return '<div><div class="d">'+w[0]+'<br><span class="p">('+w[1]+')</span></div><div class="i" aria-hidden="true">'+w[2]+'</div><div class="w">'+w[4]+'</div><div class="tmp"><b>'+w[5]+'°</b> / '+w[6]+'°</div><div class="p">☔ '+w[7]+'%</div></div>';
   }).join("");
